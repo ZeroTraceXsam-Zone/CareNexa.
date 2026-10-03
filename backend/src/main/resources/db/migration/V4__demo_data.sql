@@ -1,0 +1,1 @@
+INSERT INTO medicines(name,description) VALUES ('Paracetamol 500mg','Pain and fever relief'),('Amoxicillin 500mg','Antibiotic - fictional demo data'),('Omeprazole 20mg','Acid reduction - fictional demo data') ON CONFLICT DO NOTHING;

@@ -1,0 +1,3 @@
+package com.carenexa.repository;
+import com.carenexa.entity.Appointment; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*;
+public interface AppointmentRepository extends JpaRepository<Appointment,UUID> { java.util.List<Appointment> findByDoctorIdAndAppointmentDateBetween(UUID doctorId,java.time.LocalDate from,java.time.LocalDate to); java.util.List<Appointment> findByPatientIdOrderByAppointmentDateDesc(UUID patientId); java.util.List<Appointment> findByDoctorIdOrderByAppointmentDateDesc(UUID doctorId); long countByStatus(Appointment.Status status); java.util.List<Appointment> findTop10ByOrderByCreatedAtDesc(); java.util.List<Appointment> findByAppointmentDateAndStatus(java.time.LocalDate date,Appointment.Status status); }

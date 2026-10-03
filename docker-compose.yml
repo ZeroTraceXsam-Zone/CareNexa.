@@ -1,0 +1,24 @@
+services:
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-carenexa}
+      POSTGRES_USER: ${POSTGRES_USER:-carenexa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-carenexa}
+    ports: ["5432:5432"]
+    volumes: ["carenexa_pg:/var/lib/postgresql/data"]
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://database:5432/${POSTGRES_DB:-carenexa}
+      DB_USERNAME: ${POSTGRES_USER:-carenexa}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-carenexa}
+      JWT_SECRET: ${JWT_SECRET:-change-this-development-secret-to-at-least-32-characters}
+    ports: ["8080:8080","9090:9090"]
+    depends_on: [database]
+  frontend:
+    build: ./frontend
+    ports: ["5173:80"]
+    depends_on: [backend]
+volumes:
+  carenexa_pg:

@@ -1,0 +1,24 @@
+CARENEXA — QUICK START
+
+OPTION A (recommended): Docker
+1. Install Docker Desktop.
+2. Open this folder in VS Code.
+3. Open a terminal in the project root.
+4. Run: docker compose up --build
+5. Open: http://localhost:5173
+
+OPTION B: Local PostgreSQL + Maven + Node
+1. Install JDK 21, Maven 3.9+, Node.js 22+, PostgreSQL 16+.
+2. Create PostgreSQL database/user matching .env.example.
+3. Copy .env.example to .env and set values.
+4. Terminal 1: cd backend && mvn spring-boot:run
+5. Terminal 2: cd frontend && npm install && npm run dev
+6. Open: http://localhost:5173
+
+Demo:
+admin@carenexa.local / Admin@123
+doctor@carenexa.local / Doctor@123
+patient@carenexa.local / Patient@123
+
+Swagger: http://localhost:8080/swagger-ui.html
+TCP healthcare alert server: localhost:9090
